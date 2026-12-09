@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "concurrently -k --names frontend,backend --prefix-colors cyan,magenta \"npm run frontend\" \"npm run backend\"",
     "start": "npm run dev",
-    "frontend": "vite --host localhost --port 5173 --open http://localhost:5173",
+    "frontend": "npm --prefix frontend run dev",
     "backend": "cd backend && .venv\\Scripts\\uvicorn.exe main:app --reload --host localhost --port 8000",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "lint": "eslint ."
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "lint": "npm --prefix frontend run lint"
   },
   "dependencies": {
     "@vitejs/plugin-react": "^5.0.0",

@@ -25,10 +25,23 @@ https://ai-smart-travel-planner-1ji3.onrender.com
 
 ```text
 .
++-- frontend/            # React + Vite web application
+|   +-- index.html
+|   +-- package.json
+|   +-- vite.config.js
+|   `-- src/
+|       +-- pages/       # Website pages (Home, Login, Register, Dashboard, CreateTrip, TripDetails, History, Profile)
+|       +-- components/  # Reusable UI components (Navbar, Footer, AuthLayout, PopularPlaces, FavoriteDestinations)
+|       +-- services/    # API, Firebase Auth, Google Places & formatting helpers
+|       `-- styles/      # Modular CSS stylesheets (variables, global, layout, pages, places, responsive)
 +-- backend/             # FastAPI API server
-+-- src/                 # React frontend
-+-- package.json         # Root scripts for frontend and backend
-`-- .env.example         # Frontend environment sample
+|   +-- main.py
+|   +-- requirements.txt
+|   `-- app/
+|       +-- routes/      # Website-aligned API routers (dashboard, trips, places, users, itineraries, expenses, uploads, health)
+|       `-- services/    # AI, MongoDB database, Places, Weather & Cloudinary services
++-- package.json         # Root scripts for running frontend and backend together
+`-- docker-compose.yml   # Container orchestration
 ```
 
 ## Run The App

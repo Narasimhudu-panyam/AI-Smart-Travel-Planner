@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { searchPlaces } from "./placesService";
 import { Loader2 } from "lucide-react";
-import "./places.css";
+import { searchPlaces } from "../services/places";
+import "../styles/places.css";
 
 function SkeletonCard() {
   return (
@@ -55,21 +55,23 @@ export default function PopularPlaces({ destination, selected = [], onChange }) 
       try {
         const res = await searchPlaces(destination || "");
         if (!mounted) return;
-        const places = res.places || [];
-        setPlaces(places);
+        const found = res.places || [];
+        setPlaces(found);
         setNextPageToken(res.next_page_token || null);
-        
-        if (places.length > 0) {
-          onChangeRef.current(places.map(toSelectedAttraction));
+
+        if (found.length > 0) {
+          onChangeRef.current(found.map(toSelectedAttraction));
         }
       } catch (err) {
-        setError(err.message || "Unable to fetch popular places.");
+        if (mounted) setError(err.message || "Unable to fetch popular places.");
       } finally {
         if (mounted) setLoading(false);
       }
     }
     load();
-    return () => (mounted = false);
+    return () => {
+      mounted = false;
+    };
   }, [destination]);
 
   async function loadMore() {
@@ -98,6 +100,16 @@ export default function PopularPlaces({ destination, selected = [], onChange }) 
     }
   }
 
+  const filteredPlaces = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = places.slice();
+    if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
+    if (sortByRating) {
+      list.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.user_reviews_count || 0) - (a.user_reviews_count || 0));
+    }
+    return list;
+  }, [places, query, sortByRating]);
+
   function selectAllVisible() {
     const visible = filteredPlaces;
     const merged = [...selected];
@@ -113,16 +125,6 @@ export default function PopularPlaces({ destination, selected = [], onChange }) 
     const visible = filteredPlaces.map((p) => p.id);
     onChange(selected.filter((s) => !visible.includes(s.id)));
   }
-
-  const filteredPlaces = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let list = places.slice();
-    if (q) list = list.filter((p) => p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
-    if (sortByRating) {
-      list.sort((a, b) => (b.rating || 0) - (a.rating || 0) || (b.user_reviews_count || 0) - (a.user_reviews_count || 0));
-    }
-    return list;
-  }, [places, query, sortByRating]);
 
   const emptyMessage = "No popular places found for this destination.";
 
@@ -141,7 +143,9 @@ export default function PopularPlaces({ destination, selected = [], onChange }) 
         <div className="controls">
           <button type="button" onClick={selectAllVisible}>Select all</button>
           <button type="button" onClick={clearAllVisible}>Unselect visible</button>
-          <button type="button" onClick={() => setSortByRating((s) => !s)}>{sortByRating ? "Unsort" : "Sort by rating"}</button>
+          <button type="button" onClick={() => setSortByRating((s) => !s)}>
+            {sortByRating ? "Unsort" : "Sort by rating"}
+          </button>
         </div>
       </div>
 
@@ -159,7 +163,7 @@ export default function PopularPlaces({ destination, selected = [], onChange }) 
       ) : (
         <div className="places-grid">
           {filteredPlaces.map((place) => (
-            <label key={place.id} className={"place-card" + (isSelected(place) ? " selected" : "") }>
+            <label key={place.id} className={"place-card" + (isSelected(place) ? " selected" : "")}>
               <input
                 type="checkbox"
                 checked={isSelected(place)}

@@ -19,3 +19,8 @@ export const styleOptions = [
   { value: "family", label: "Family" },
   { value: "romantic", label: "Romantic" },
 ];
+
+export const formatCurrency = (value, currency = "INR") =>
+  new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(
+    (currency === "INR" ? value : Number(value || 0) * 83) || 0,
+  );

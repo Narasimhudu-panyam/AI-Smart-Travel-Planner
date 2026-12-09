@@ -11,7 +11,7 @@ console.log('🚀 Starting AI Smart Travel Planner...\n');
 
 // Start frontend
 console.log('📱 Starting Frontend on http://127.0.0.1:5173/');
-const frontend = spawn(isWindows ? 'npm.cmd' : 'npm', ['run', 'dev', '--', '--host', '127.0.0.1'], {
+const frontend = spawn(isWindows ? 'npm.cmd' : 'npm', ['--prefix', 'frontend', 'run', 'dev', '--', '--host', '127.0.0.1'], {
   cwd: __dirname,
   stdio: 'inherit',
   shell: isWindows

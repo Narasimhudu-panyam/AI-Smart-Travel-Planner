@@ -1,4 +1,4 @@
-/* Layout-only responsive refinements. Existing visual theme and interactions remain unchanged. */
+﻿/* Layout-only responsive refinements. Existing visual theme and interactions remain unchanged. */
 html, body, #root { min-width: 320px; overflow-x: hidden; }
 img, iframe { max-width: 100%; }
 button, input, select, textarea { max-width: 100%; }

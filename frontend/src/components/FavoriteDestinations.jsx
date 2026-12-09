@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, Loader2, Pencil, Plus, X } from "lucide-react";
 
-import { fetchUserProfile, updateFavoriteDestinations } from "./api";
+import { fetchUserProfile, updateFavoriteDestinations } from "../services/api";
 
 const MAX_FAVORITES = 10;
 
